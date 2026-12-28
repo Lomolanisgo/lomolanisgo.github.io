@@ -125,3 +125,11 @@ FROM vocabulary
 WHERE Hanja <> '' AND Level IN ('初级（A／1阶段）', '中级（B／2阶段）')
 ORDER BY Hanja, Korean;
 ```
+
+## 更新主页内容
+
+- 文章：新建 `_posts/2026-01-31-my-post.md`，开头写 `title` 和 `excerpt`（首页摘要），正文用 Markdown。
+- 摄影：新建 `_photos/my-album.md`，开头写 `title` 和 `images`（每张有 `src`、`alt`）；加 `hero: true` 的一组用作首页主图。图片先压缩并去掉 GPS 信息。
+- 杂货：改 `_data/goods.yml`；右侧图片改 `_data/home.yml`。
+
+没有文章或照片时，对应栏目和导航会自动隐藏。

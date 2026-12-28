@@ -1,0 +1,8 @@
+---
+layout: default
+title: 文章
+lang: zh-CN
+permalink: /writing/
+wide: true
+---
+<div class="wrap page"><h1>文章</h1>{% if site.posts.size > 0 %}{% include post-list.html posts=site.posts limit=1000 %}{% else %}<p>还没有文章。</p>{% endif %}</div>

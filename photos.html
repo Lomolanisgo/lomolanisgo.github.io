@@ -1,0 +1,8 @@
+---
+layout: default
+title: 摄影
+lang: zh-CN
+permalink: /photos/
+wide: true
+---
+<div class="wrap page"><h1>摄影</h1>{% if site.photos.size > 0 %}{% include album-grid.html albums=site.photos %}{% else %}<p>还没有照片。</p>{% endif %}</div>

@@ -1,0 +1,3 @@
+# 杂货区右侧的图。留空显示纯色；填图片路径即替换，例如 /assets/images/bart.webp
+goods_image:
+goods_image_alt:

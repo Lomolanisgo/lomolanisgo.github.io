@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<div class="wrap page">
+  <h1>{{ page.title }}</h1>
+  {{ content }}
+  <div class="photos">
+    {% for i in page.images %}
+    <a href="{{ i.src | relative_url }}"><img src="{{ i.src | relative_url }}" alt="{{ i.alt }}"></a>
+    {% endfor %}
+  </div>
+  <p class="back"><a href="{{ '/photos/' | relative_url }}">← 全部照片</a></p>
+</div>
+<dialog class="lightbox" aria-label="查看大图"><button type="button" aria-label="关闭">×</button><img alt=""></dialog>
+<script>
+(() => {
+  const d = document.querySelector('.lightbox'), big = d.querySelector('img');
+  document.querySelectorAll('.photos a').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); big.src = a.href; big.alt = a.querySelector('img').alt; d.showModal();
+  }));
+  d.addEventListener('click', () => d.close());
+})();
+</script>

@@ -1,0 +1,8 @@
+<div class="album-grid">
+  {% for a in include.albums %}
+  <a class="album" href="{{ a.url | relative_url }}">
+    <img src="{{ a.images[0].src | relative_url }}" alt="{{ a.images[0].alt }}" loading="lazy">
+    <span class="album-title">{{ a.title }}</span>
+  </a>
+  {% endfor %}
+</div>

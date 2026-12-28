@@ -1,37 +1,46 @@
 ---
 layout: default
-title: Home
-lang_pair: false
-home: true
+title: 首页
+lang: zh-CN
+wide: true
 ---
-
-<div class="home-page">
-
-<section class="hero-section text-center">
-  <h1 class="hero-title">Yicheng's Grocery</h1>
-  <p class="hero-subtitle text-secondary">杂货铺</p>
+<!-- 排序：主图 > 文章 > 摄影 > 杂货。主操作：看作品。色彩与间距见 home.css :root -->
+{% assign hero = site.photos | where: "hero", true | first %}
+<section class="hero{% unless hero %} hero-plain{% endunless %}">
+  {% if hero %}<img src="{{ hero.images[0].src | relative_url }}" alt="{{ hero.images[0].alt }}" fetchpriority="high">{% endif %}
+  <div class="wrap hero-text">
+    <h1>杂货铺</h1>
+    <p>嗨！欢迎来到我的个人网站，我会在这里更新一些杂七杂八的东西。</p>
+    {% if hero %}<a href="{{ '/photos/' | relative_url }}">看摄影 <span aria-hidden="true">→</span></a>{% endif %}
+  </div>
 </section>
 
-<div class="content-prose">
-  <div class="about-text mb-5">
-    <p>Hallo! Welcome to my personal website. I'll update here with something I want.</p>
-    <p class="text-secondary"><small>嗨！欢迎来到我的个人网站，我会在这里更新一些杂七杂八的东西。</small></p>
-    <p>Due to the limitation of my English, expression in English may be inaccurate. Thus, all contents that have Chinese version in this website are subject to the Chinese version.</p>
-    <p class="text-secondary"><small>由于我不是英语母语者，英文表述难免会不准确，所以一切有中文内容对应的文章请以中文为准，特别标注的除外。</small></p>
-  </div>
+{% if site.posts.size > 0 %}
+<section class="wrap section">
+  <header class="section-head"><h2>文章</h2>{% if site.posts.size > 5 %}<a href="{{ '/writing/' | relative_url }}">全部文章 →</a>{% endif %}</header>
+  {% include post-list.html posts=site.posts limit=5 %}
+</section>
+{% endif %}
 
-  <h4 class="mb-3">Find me elsewhere</h4>
-  <div class="social-links d-flex flex-wrap gap-2">
-    <a href="https://www.zhihu.com/people/zang-yi-cheng-29" class="btn btn-outline-primary btn-sm">
-      <i class="bi bi-chat-square-text"></i> 知乎
-    </a>
-    <a href="https://space.bilibili.com/19967911" class="btn btn-outline-primary btn-sm">
-      <i class="bi bi-play-btn"></i> Bilibili
-    </a>
-    <a href="https://www.linkedin.com/in/yicheng-zang-70959721b" class="btn btn-outline-primary btn-sm">
-      <i class="bi bi-linkedin"></i> LinkedIn
-    </a>
-  </div>
-</div>
+{% assign others = site.photos | where_exp: "a", "a.hero != true" %}
+{% if others.size > 0 %}
+<section class="wrap section">
+  <header class="section-head"><h2>摄影</h2><a href="{{ '/photos/' | relative_url }}">全部照片 →</a></header>
+  {% include album-grid.html albums=others %}
+</section>
+{% endif %}
 
-</div>
+<section class="wrap section" id="goods">
+  <header class="section-head"><h2>杂货</h2></header>
+  <div class="goods">
+    <ul class="rows">
+      {% for g in site.data.goods %}
+      <li><a class="row-link row-goods" href="{{ g.url | relative_url }}">
+        <span class="row-body"><span class="row-title">{{ g.title }}</span><span class="row-note">{{ g.note }}</span></span>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    <div class="goods-figure">{% if site.data.home.goods_image %}<img src="{{ site.data.home.goods_image | relative_url }}" alt="{{ site.data.home.goods_image_alt }}" loading="lazy">{% endif %}</div>
+  </div>
+</section>

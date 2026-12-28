@@ -5,23 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} - {{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
-  <link rel="shortcut icon" href="{{ '/assets/images/red_logo.ico' | relative_url }}" type="image/x-icon">
+  <link rel="icon" href="{{ '/assets/images/logo/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YcnS/1p0TQXB5RDkG4yHqpN0gLpGESoIUKM" crossorigin="anonymous">
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% if page.home %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
 </head>
 <body>
   {% include nav.html %}
 
-  <main class="container py-4">
+  <main class="{% if page.wide or layout.wide or page.layout == "album" or page.layout == "post" %}wide{% else %}container py-4{% endif %}">
     {{ content }}
   </main>
 
-  <footer class="site-footer text-center py-3">
-    <div class="container">
-      <p class="mb-0 small">&copy; {{ site.time | date: '%Y' }} Zang Yicheng 臧义程</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; {{ site.time | date: '%Y' }} Zang Yicheng 臧义程</span>
+      <nav aria-label="Social">
+        <a href="https://www.zhihu.com/people/zang-yi-cheng-29">知乎</a>
+        <a href="https://space.bilibili.com/19967911">Bilibili</a>
+        <a href="https://www.linkedin.com/in/yicheng-zang-70959721b">LinkedIn</a>
+      </nav>
     </div>
   </footer>
 

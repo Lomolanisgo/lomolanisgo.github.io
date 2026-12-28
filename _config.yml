@@ -7,6 +7,17 @@ baseurl: ""
 markdown: kramdown
 permalink: pretty
 
+collections:
+  photos:
+    output: true
+    permalink: /photos/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, lang: zh-CN, permalink: "/writing/:title/" }
+  - scope: { path: "", type: photos }
+    values: { layout: album, lang: zh-CN }
+
 # Exclude files from build
 exclude:
   - Gemfile

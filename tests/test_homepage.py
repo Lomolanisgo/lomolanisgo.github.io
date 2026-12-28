@@ -73,6 +73,12 @@ class HomepageTest(unittest.TestCase):
             self.assertTrue(target.is_file() or (target / "index.html").is_file(), link)
         self.assertNotIn('href="/wedding/"', self.page("empty"))
 
+    def test_care_guides_keep_the_same_structure(self):
+        shape = lambda path: re.findall(r"<(h1|h2|dt|dd|section)\b", self.page("empty", path).split("<main", 1)[1])
+        chinese, english = shape("care-guide-bart-cn/index.html"), shape("care-guide-bart/index.html")
+        self.assertEqual(chinese, english)
+        self.assertEqual(chinese.count("section"), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

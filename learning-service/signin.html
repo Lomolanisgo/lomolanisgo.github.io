@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>登录 · Yicheng’s Grocery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f7f4;
+      color: #242b28;
+      font: 16px/1.6 system-ui;
+    }
+    main {
+      max-width: 410px;
+      margin: 12vh auto;
+      padding: 32px;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    small {
+      color: #527260;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: 30px;
+      margin: 14px 0 30px;
+    }
+    input,
+    button {
+      display: block;
+      width: 100%;
+      margin: 7px 0 20px;
+      font: inherit;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      padding: 12px;
+    }
+    button {
+      background: #214d3f;
+      color: white;
+      cursor: pointer;
+    }
+    p {
+      font-size: 14px;
+      color: #922;
+    }
+    footer {
+      font-size: 14px;
+      color: #656965;
+    }
+  </style>
+  <main>
+    <small>YICHENG’S GROCERY</small>
+    <h1>登录学习空间</h1>
+    <form method="post">
+      <label
+        >邮箱<input required type="email" name="email" autocomplete="username"
+      /></label>
+      <label
+        >学习空间密码<input
+          required
+          type="password"
+          name="password"
+          autocomplete="current-password"
+      /></label>
+      <p hidden role="alert">邮箱或密码不正确，或账号未获授权。</p>
+      <button>登录</button>
+    </form>
+    <footer>
+      仅限受邀账号 · 登录有效期 7 天<br /><br /><a
+        href="https://lomolanisgo.github.io/"
+        >← 返回首页</a
+      >
+    </footer>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.querySelector("p").hidden = !q.has("error");
+    document.querySelector("h1").textContent =
+      q.get("next") === "/korean/" ? "韩语学习 · 登录" : "荷兰语学习 · 登录";
+  </script>
+</html>

@@ -7,3 +7,7 @@ korean-app/test-results/
 korean-app/playwright-report/
 .DS_Store
 dutch-app/node_modules/
+
+learning-service/static/
+learning-service/.wrangler/
+learning-service/.dev.vars*

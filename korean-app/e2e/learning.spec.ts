@@ -4,6 +4,8 @@ test("production subpath, search, records, import/export, cards and mobile", asy
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/api/user", route=>route.fulfill({json:{scope:"a".repeat(64)}}));
+  await page.route("**/api/korean", route=>route.fulfill({json:{schemaVersion:1,records:{}}}));
   await page.goto("/korean/");
   await expect(page.getByText("共 5,965 条词汇")).toBeVisible();
   await page.getByRole("button", { name: "下一页", exact: true }).click();
@@ -52,7 +54,7 @@ test("production subpath, search, records, import/export, cards and mobile", asy
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(exported)),
     });
-  await expect(page.getByRole("status")).toContainText("已合并 1 条");
+  await expect(page.locator(".notice")).toContainText("已合并 1 条");
   await expect(
     page.getByRole("progressbar", { name: "整体掌握进度" }),
   ).toHaveAttribute("value", "0");
@@ -63,7 +65,7 @@ test("production subpath, search, records, import/export, cards and mobile", asy
       mimeType: "application/json",
       buffer: Buffer.from('{"bad":true}'),
     });
-  await expect(page.getByRole("status")).toContainText("不是有效");
+  await expect(page.locator(".notice")).toContainText("不是有效");
   await page.getByRole("button", { name: "词汇库", exact: true }).click();
   await page.getByLabel("搜索词汇").fill("가구");
   await expect(page.getByRole("button", { name: "가구03" })).toBeVisible();

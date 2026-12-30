@@ -25,6 +25,7 @@ exclude:
   - README.md
   - korean-app
   - dutch-app
+  - learning-service
   - data
   - tests
   - main.py

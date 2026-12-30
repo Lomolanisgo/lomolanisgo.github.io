@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
 export default defineConfig({
   base: "/korean/",
-  build: { outDir: "../korean", emptyOutDir: true },
+  build: { outDir: "../learning-service/static/korean", emptyOutDir: true },
 });

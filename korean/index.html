@@ -1,13 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="基于国立国语院分级词表的个人韩语词汇学习与查询工具。" />
-    <link rel="icon" href="/assets/images/red_logo.ico" />
-    <title>韩语学习 · Yicheng's Grocery</title>
-    <script type="module" crossorigin src="/korean/assets/index-CHLKvfqF.js"></script>
-    <link rel="stylesheet" crossorigin href="/korean/assets/index-HA8-9Igb.css">
-  </head>
-  <body><div id="root"></div><noscript>请启用 JavaScript 以搜索词汇及保存学习记录。</noscript></body>
-</html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韩语学习 · Yicheng’s Grocery</title>
+<style>body{font:16px/1.8 system-ui;color:#26382d;background:#fafaf7;max-width:480px;margin:15vh auto;padding:24px}a{color:#246448}button{background:#245440;color:white;padding:12px 18px;font:inherit;border:0;border-radius:8px;cursor:pointer}</style>
+<h1>韩语学习</h1>
+<section hidden><p>此浏览器中有旧学习记录。请先保存备份，再登录自己的账号，在「学习统计」里选择「导入学习记录」。原记录会保留。</p><button>保存旧记录</button></section>
+<p><a href="https://lomolanisgo-study.zyc9.workers.dev/korean/">进入韩语学习 →</a></p>
+<script>
+const link=document.querySelector("a");
+try {
+ const raw=localStorage.getItem("korean.learning.v1");
+ if(raw && Object.keys(JSON.parse(raw).records).length){
+  document.querySelector("section").hidden=false;
+  document.querySelector("button").onclick=()=>{
+   const a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([raw],{type:"application/json"}));
+   a.download="korean-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  };
+ } else location.replace(link.href);
+} catch { document.querySelector("h1").after("无法读取旧记录，请检查浏览器存储设置。"); }
+</script></html>

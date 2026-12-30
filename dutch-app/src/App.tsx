@@ -1,3 +1,4 @@
+import { connect, scope } from "../../learning-service/cloud";
 import { Listen, Icon, WordActions, Details } from "./components";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type {
@@ -40,6 +41,10 @@ const columns: [SortKey, string][] = [
 ];
 const blank = "—";
 export default function App() {
+  const key = scope ? STORAGE_KEY + "." + scope : STORAGE_KEY;
+  const [cloud, setCloud] = useState("同步中…");
+  const latest = useRef<Records>({});
+  const client = useRef<ReturnType<typeof connect> | null>(null);
   const [dataset, setDataset] = useState<Dataset>();
   const [loadError, setLoadError] = useState("");
   const [view, setView] = useState<View>("words");
@@ -94,7 +99,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key);
       if (raw) setRecords(parseRecords(raw));
       setStorageReady(true);
     } catch {
@@ -104,9 +109,32 @@ export default function App() {
     }
   }, []);
   useEffect(() => {
+    latest.current = records;
+  }, [records]);
+  useEffect(() => {
+    if (!scope || !storageReady) return;
+    const link = connect(
+      () => latest.current,
+      (raw) => {
+        const incoming = parseRecords(raw);
+        setRecords((old) => mergeRecords(old, incoming));
+      },
+      setCloud,
+    );
+    client.current = link;
+    return () => {
+      link.close();
+      client.current = null;
+    };
+  }, [storageReady]);
+  useEffect(() => {
+    if (!storageReady || !scope) return;
+    void client.current?.sync();
+  }, [records, storageReady]);
+  useEffect(() => {
     if (storageReady)
       try {
-        localStorage.setItem(STORAGE_KEY, serializeRecords(records));
+        localStorage.setItem(key, serializeRecords(records));
       } catch {
         setNotice("浏览器无法保存记录。本次更改仅在当前页面有效，请导出备份。");
       }
@@ -121,7 +149,7 @@ export default function App() {
   }, [dark]);
   useEffect(() => {
     const sync = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue)
+      if (e.key === key && e.newValue)
         try {
           setRecords((current) =>
             mergeRecords(current, parseRecords(e.newValue!)),
@@ -246,6 +274,29 @@ export default function App() {
           </nav>
         </header>
         <main id="main">
+          {scope && (
+            <form
+              method="post"
+              action="/logout?next=/dutch/"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
+                flexWrap: "wrap",
+                fontSize: 14,
+                paddingTop: 12,
+              }}
+            >
+              <a href="https://lomolanisgo.github.io/">← 首页</a>
+              <a href="/korean/">韩语学习</a>
+              <span style={{ marginLeft: "auto" }} role="status">
+                {storageReady ? cloud : "同步已暂停"}
+              </span>
+              <button className="text-button" type="submit">
+                退出登录
+              </button>
+            </form>
+          )}
           <div className="intro">
             <span>
               Nederlands · {dataset ? dataset.total.toLocaleString() : "…"} 条

@@ -24,6 +24,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - korean-app
+  - dutch-app
   - data
   - tests
   - main.py

@@ -6,3 +6,4 @@ korean-app/public/data/
 korean-app/test-results/
 korean-app/playwright-report/
 .DS_Store
+dutch-app/node_modules/
